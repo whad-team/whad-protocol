@@ -97,6 +97,9 @@ enum Dot15d4Command {
     /* Configure Channel Map. */
     SetChannelMap           = 0x12;
 
+    /* Set network key. */
+    SetNetworkKey           = 0x13;
+
 
 }
 
@@ -405,6 +408,16 @@ message SetChannelMapCmd {
     uint32 channel_map = 1;
 }
 
+/**
+ *SetNetworkKeyCmd 
+ *
+ *Update the network key saved in butterfly
+ *
+*/
+message SetNetworkKeyCmd{
+    bytes key = 1;
+}
+
 
 
 /**
@@ -462,5 +475,6 @@ message DiscoveredCommunication {
         UpdateSuperframeCmd update_superframe = 22;
         DeleteSuperframeCmd del_superframe = 23;
         SetChannelMapCmd set_chm = 24;
+        SetNetworkKeyCmd set_nwk_key = 25;
     }
  }
