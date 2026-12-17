@@ -300,6 +300,52 @@ phy              :ref:`BlePhy`         PHY type
    field to specify the advertising channel (or data channel if extended
    advertisements are used) the PDU has been received on.
 
+.. _BLEAuxPtr:
+
+AuxPtr
+^^^^^^
+
+This message specifies the auxiliary pointer information used by hardware when
+an extended advertising PDU message contains on-purpose malformed data, including
+an auxiliary pointer structure. The information contained in this message will
+be taken into account instead of trying to parse the provided malformed data
+to correctly set the radio before sending the next fragment.
+
+================ ==================== ===========================================
+**Field**        **Type**              **Description**
+================ ==================== ===========================================
+channel          uint32               BLE channel to use
+ca               uint32               Clock accuracy
+offset_units     uint32               Offset units to use
+offset           uint32               Time offset for the next fragment
+phy              :ref:`BlePhy`        PHY to use for the next fragment
+================ ==================== ===========================================
+
+.. _BLEExtAdvPdu:
+
+ExtAdvPdu
+^^^^^^^^^
+
+This message defines an extended advertising PDU with its raw payload data
+(structured as defined in the Bluetooth Specification Vol 6, part B, Section
+2.3.4). It may contain an optional `aux_ptr` field when the encoded `AuxPtr`
+structure may not be correctly parsed due to a malformed field (could happen
+when testing the extended advertising capabilities of a device). This optional
+`aux_ptr` field acts as a duplicate of the encoded `AuxPtr` and will be used
+to safely retrieve the expected configuration values to use before sending the
+next fragment.
+
+================ ==================== ===========================================
+**Field**        **Type**              **Description**
+================ ==================== ===========================================
+adv_data         bytes                Extended advertising payload
+aux_ptr          :ref:`BLEAuxPtr`     Optional AuxPtr record providing information
+                                      about when, where and how the next secondary
+                                      advertising PDU shall be sent. Complete PDU
+                                      or last fragment shall not include this field
+================ ==================== ===========================================
+
+
 .. _BLEAdvModeCmd:
 
 AdvModeCmd
@@ -1098,13 +1144,13 @@ SetExtAdvPdusCmd
 This message sets the WHAD interface extended advertisement PDUs that will be
 sent on secondary channels.
 
-=================== ================== ===========================================
-**Field**           **Type**           **Description**
-=================== ================== ===========================================
-pdus                [:ref:`ExtAdvPdu`] List of extended advertisements PDUs
-=================== ================== ===========================================
+=================== ===================== ===========================================
+**Field**           **Type**              **Description**
+=================== ===================== ===========================================
+pdus                [:ref:`BLEExtAdvPdu`] List of extended advertisements PDUs
+=================== ===================== ===========================================
 
-Each :ref:`ExtAdvPdu` has its own optional :ref:`AuxPtr` message that can be defined
+Each :ref:`BLEExtAdvPdu` has its own optional :ref:`BLEAuxPtr` message that can be defined
 to allow the WHAD interface to jump onto another secondary advertising channel without
 parsing the extended advertising PDU. Extended advertising PDUs can therefore be
 invalid (for testing purposes) while the extended advertising chain is still sent
