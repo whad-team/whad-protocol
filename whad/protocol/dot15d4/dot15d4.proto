@@ -97,6 +97,8 @@ enum Dot15d4Command {
     /* Configure Channel Map. */
     SetChannelMap           = 0x12;
 
+    /* Set Network Key. */
+    SetNetworkKey           = 0x13;
 
 }
 
@@ -406,6 +408,17 @@ message SetChannelMapCmd {
 }
 
 
+/**
+ * SetNetworkKeyCmd 
+ *
+ * Update the Network Key for crypto on-controller processing.  
+ *
+*/
+message SetNetworkKeyCmd {
+    /* 16 bytes long array representing the Network Key. */
+    bytes key = 1;
+}
+
 
 /**
  * DiscoveredCommunication
@@ -462,5 +475,6 @@ message DiscoveredCommunication {
         UpdateSuperframeCmd update_superframe = 22;
         DeleteSuperframeCmd del_superframe = 23;
         SetChannelMapCmd set_chm = 24;
+        SetNetworkKeyCmd set_nwk_key = 25;
     }
  }

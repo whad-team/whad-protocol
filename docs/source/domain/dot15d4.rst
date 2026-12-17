@@ -461,6 +461,24 @@ channel_map     uint32              Bitmap of enabled channels in channel hoppin
 
     This message is specific to TSCH mode.
 
+
+.. _Dot15d4SetNetworkKeyCmd:
+
+__SetNetworkKeyCmd (TSCH specific)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This message configure the Network Key associated to current network in the WHAD interface.
+
+=============== =================== ======================================================
+Field           Type                Description
+=============== =================== ======================================================
+key             bytes               Network Key to use
+=============== =================== ======================================================
+
+.. note::
+
+    This message is specific to TSCH mode.
+
 .. _Dot15d4DiscoveredCommunication:
 
 __DiscoveredCommunication (TSCH specific)
