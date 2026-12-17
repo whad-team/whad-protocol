@@ -294,7 +294,7 @@ channel          int32                 Channel number
 phy              :ref:`BlePhy`         PHY type
 ================ ==================== ===========================================
 
-.. version-added:: 3
+.. versionadded:: 3
    The ``phy`` field has been added in version 3 as BLE 5 introduced two new
    PHYs and extended advertisements. Version 3 also introduced the ``channel``
    field to specify the advertising channel (or data channel if extended
@@ -350,7 +350,7 @@ init_addr_type   :ref:`BleAddrType` Initiator BD address type
 phy              :ref:`BlePhy`      PHY type
 ================ ================== ===========================================
 
-.. version-added:: 3
+.. versionadded:: 3
    The ``phy`` parameter has been added in version 3 as BLE 5 introduced two new
    PHYs.
 
@@ -559,7 +559,7 @@ phy              :ref:`BlePhy`      PHY type to jam
 
 ``access address`` specifies the Access Address of the connection to jam.
 
-.. version-added:: 3
+.. versionadded:: 3
    The ``phy`` parameter has been added in version 3 as BLE 5 introduced two new
    PHYs and extended advertisements.
 
@@ -582,7 +582,7 @@ decrypted          bool                   ``true`` if already decrypted by firmw
 phy                :ref:`BlePhy`          PHY used
 ================== ====================== ============================================
 
-.. version-added:: 3
+.. versionadded:: 3
    The ``phy`` parameter has been added in version 3 as BLE 5 introduced two new
    PHYs and extended advertisements.
 
@@ -650,7 +650,7 @@ decrypted          bool                   ``true`` if already decrypted by firmw
 phy                :ref:`BlePhy`          PHY type used
 ================== ====================== ==============================================
 
-.. version-added:: 3
+.. versionadded:: 3
    The ``phy`` parameter has been added in version 3 as BLE 5 introduced two new
    PHYs and extended advertisements.
 
@@ -722,7 +722,7 @@ position         uint32             Pattern position in payload
 phy              :ref:`BlePhy`      PHY type to use
 ================ ================== ===========================================
 
-.. version-added:: 3
+.. versionadded:: 3
    The ``phy`` parameter has been added in version 3 as BLE 5 introduced two new
    PHYs and extended advertisements.
 
@@ -769,7 +769,7 @@ encrypt          bool                Let hardware encrypt PDU if ``true``
 phy              :ref:`BlePhy`       PHY type to use when sending PDU
 ================ =================== ==========================================
 
-.. version-added:: 3
+.. versionadded:: 3
    The ``phy`` parameter has been added in version 3 as BLE 5 introduced two new
    PHYs and extended advertisements.
 
@@ -793,7 +793,7 @@ encrypt          bool                   Let hardware encrypt PDU if ``true``
 phy              :ref:`BlePhy`          PHY type to use when sending PDU
 ================ ====================== ==========================================
 
-.. version-added:: 3
+.. versionadded:: 3
    The ``phy`` parameter has been added in version 3 as BLE 5 introduced two new
    PHYs and extended advertisements.
 
@@ -875,7 +875,7 @@ are not used by BLE connections for data exchange.
 The ``phy`` field specifies the PHY type used for sniffing access addresses
 (introduced in version 3).
 
-.. version-added:: 3
+.. versionadded:: 3
    The ``phy`` parameter has been added in version 3 as BLE 5 introduced two new
    PHYs and extended advertisements.
 
@@ -998,7 +998,7 @@ channel_map         bytes         Connection channel map
 phy                 :ref:`BlePhy` PHY type used by the connection
 =================== ============= ===========================================
 
-.. version-added:: 3
+.. versionadded:: 3
    The ``phy`` parameter has been added in version 3 as BLE 5 introduced two new
    PHYs and extended advertisements.
 
