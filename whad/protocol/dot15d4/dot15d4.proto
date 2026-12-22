@@ -11,6 +11,7 @@
  * - act as a coordinator device
  * - act as a router device
  * - perform man-in-the-middle attack
+ * - enable, disable and configure Time Slotted Channel Hopping features (TSCH)
  **/
 
 
@@ -71,6 +72,34 @@ enum Dot15d4Command {
 
     /* Man-in-the-Middle mode */
     ManInTheMiddle          = 0x0b;
+
+    /**
+     * Time Slotted Channel Hopping commands.
+    */
+    /* Enable or disable TSCH */
+    ConfigureTSCH           = 0x0c;
+    
+    /* Send packet on a given slot. */
+    SendInSlot              = 0x0d;
+
+    /* Add a new link. */
+    AddLink                 = 0x0e;
+
+    /* Delete a given link. */
+    DeleteLink              = 0x0f;
+
+    /* Write or modify a superframe. */
+    UpdateSuperframe        = 0x10;
+
+    /* Delete a superframe. */
+    DeleteSuperframe        = 0x11;
+
+    /* Configure Channel Map. */
+    SetChannelMap           = 0x12;
+
+    /* Set Network Key. */
+    SetNetworkKey           = 0x13;
+
 }
 
 enum Dot15d4MitmRole {
@@ -83,6 +112,19 @@ enum AddressType {
     EXTENDED = 1;
 }
 
+enum LinkType {
+    NORMAL = 0;
+    DISCOVERY = 1;
+    BROADCAST = 2;
+    JOIN = 3;
+}
+
+enum LinkOptions {
+    UNKNOWN = 0;
+    SHARED = 1;
+    RECEIVE = 2;
+    TRANSMIT = 4;
+}
 /**************************************************
  **************************************************
  * Dot15d4 command messages
@@ -234,6 +276,12 @@ message RawPduReceived {
     bytes pdu = 5;
     uint32 fcs = 6;
     optional uint32 lqi = 7;
+    optional uint32 asn = 8;
+    optional uint32 start_of_slot_timestamp = 9;
+    optional uint32 time_slot = 10;
+    optional uint32 base_channel_frequency = 11;
+    optional uint32 number_of_channels = 12;
+    optional uint32 channel_spacing = 13;
 }
 
 /**
@@ -252,6 +300,139 @@ message RawPduReceived {
     optional bool fcs_validity = 4;
     bytes pdu = 5;
     optional uint32 lqi = 6;
+    optional uint64 asn = 7;
+    optional uint32 start_of_slot_timestamp = 8;
+    optional uint64 time_slot = 9;
+    optional uint32 base_channel_frequency = 10;
+    optional uint32 number_of_channels = 11;
+    optional uint32 channel_spacing = 12;
+}
+
+
+/**
+ * SendInSlotCmd
+ *
+ * Sends 802.15.4 packets on a single channel on a specified time slot if TSCH mode is enabled.
+ *
+ **/
+message SendInSlotCmd {
+    uint64 slot = 1;
+    uint32 wait_offset = 2;
+    bytes pdu = 3;
+}
+
+
+/**
+ * ConfigureTSCH
+ *
+ * Configure if Time Slotted Channel Hopping feature is enabled or disabled.
+**/
+message ConfigureTSCHCmd {
+    /* Indicator of TSCH enabling. */ 
+    bool enabled = 1;
+}
+
+
+/**
+ * AddLinkCmd
+ *
+ * This command add a new link to the sniffer. 
+**/
+message AddLinkCmd {
+    /* ID of the corresponding superframe. */ 
+    uint32 superframe_id = 1;
+    /* Source address of the link. */
+    uint32 src = 2;
+    /* Time slot */
+    uint32 time_slot = 3;
+    /* Offset of the link in the superframe. */
+    uint32 channel_offset = 4;
+    /* Neighbor address of the link. */
+    uint32 neighbor = 5;
+    /* Option fields. */
+    LinkOptions options = 6;
+    /* Type of link. */
+    LinkType type = 7;
+}
+
+/**
+ * DeleteLinkCmd
+ *
+ * This command deletes a link from the sniffer. 
+**/
+message DeleteLinkCmd {
+    /* ID of the corresponding superframe. */ 
+    uint32 superframe_id = 1;
+    /* Time slot of the link in the superframe. */
+    uint32 time_slot = 2;
+    /* Channel offset of the link */
+    uint32 channel_offset = 3;
+
+}
+
+/**
+ * UpdateSuperframeCmd
+ * 
+ * Add a new superframe or modify an existing one
+ */
+message UpdateSuperframeCmd {
+    /* ID of the corresponding superframe to update or create. */ 
+    uint32 superframe_id = 1;
+    /* Size of the Superframe (in number of slots). */ 
+    uint32 number_of_slots = 2;
+    /* Set of flags associated to the superframe. */ 
+    uint32 flags = 3;
+    /* Absolute Slot Number associated with the superframe. */ 
+    optional uint64 asn = 4;
+}
+
+/**
+ * DeleteSuperframeCmd
+ * 
+ * Delete an existing superframe.
+ */
+message DeleteSuperframeCmd {
+    /* ID of the corresponding superframe to delete. */ 
+    uint32 superframe_id = 1;
+}
+
+/**
+ * SetChannelMapCmd
+ *
+ * Update the channel map
+ *
+*/
+message SetChannelMapCmd {
+    /* Bitmap of supported channels for channel hopping. */ 
+    uint32 channel_map = 1;
+}
+
+
+/**
+ * SetNetworkKeyCmd 
+ *
+ * Update the Network Key for crypto on-controller processing.  
+ *
+*/
+message SetNetworkKeyCmd {
+    /* 16 bytes long array representing the Network Key. */
+    bytes key = 1;
+}
+
+
+/**
+ * DiscoveredCommunication
+ *
+ * Notifies the discovery of a communication on an unknown link
+ * This message allows to discover existing links and add them to the superframes 
+**/
+message DiscoveredCommunication {
+    /* Slot Number of the discovered communication. */ 
+    uint64 time_slot = 1;
+    /* Offset associated with the discovered communication. */ 
+    uint32 channel_offset = 2;
+    /* PDU identified during the communication. */ 
+    bytes pdu = 3;
 }
 
 
@@ -284,5 +465,16 @@ message RawPduReceived {
         EnergyDetectionSample ed_sample = 14;
         RawPduReceived raw_pdu = 15;
         PduReceived pdu = 16;
+        DiscoveredCommunication discovered_comm = 17;
+
+        /* Time Slotted Channel Hopping Messages. */
+        ConfigureTSCHCmd config_tsch = 18;
+        SendInSlotCmd send_in_slot = 19;
+        AddLinkCmd add_link = 20;
+        DeleteLinkCmd del_link = 21;
+        UpdateSuperframeCmd update_superframe = 22;
+        DeleteSuperframeCmd del_superframe = 23;
+        SetChannelMapCmd set_chm = 24;
+        SetNetworkKeyCmd set_nwk_key = 25;
     }
  }
